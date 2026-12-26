@@ -20,7 +20,7 @@ jobs:
       - name: Build IPA
         run: |
           sed -i '' 's/let k = zip(/let k = Swift.zip(/g' WQPoster/Export/TendiesImporter.swift
-          sed -i '' 's/completion: @escaping/completion:/g' WQPoster/Apply/ApplyEngine.swift
+          sed -i '' 's/(Result<URL, Error>) -> Void/@escaping (Result<URL, Error>) -> Void/g' WQPoster/Apply/ApplySheet.swift
           brew install xcodegen ldid
           xcodegen generate
           xcodebuild -quiet -project WQPoster.xcodeproj -scheme WQPoster -configuration Release -sdk iphoneos -derivedDataPath build_data CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" SWIFT_TREAT_WARNINGS_AS_ERRORS=NO
