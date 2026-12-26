@@ -23,10 +23,8 @@ jobs:
           python3 -c '
           p = "WQPoster/Apply/ApplySheet.swift"
           s = open(p).read()
-          print("--- ApplySheet.swift ---")
-          print("\n".join(s.splitlines()[:35]))
           import re
-          s = re.sub(r"(prepare\s*:\s*\(\s*ApplyEngine\s*,\s*)(?!@escaping)", r"\1@escaping ", s)
+          s = re.sub(r"(prepare\s*:\s*\([^,]+,\s*)(?!@escaping)", r"\1@escaping ", s)
           open(p, "w").write(s)
           '
           brew install xcodegen ldid
