@@ -19,11 +19,9 @@ jobs:
 
       - name: Build IPA
         run: |
-          sed -i '' 's/let k = zip(/let k = Swift.zip(/g' WQPoster/Export/TendiesImporter.swift
-          sed -i '' 's/hypot(150, 200)/hypot(150.0, 200.0)/g' WQPoster/Passcode/PassEditor.swift
-          sed -i '' 's/URPRL(/URL(/g' WQPoster/Apply/PosterRestoreEngine.swift
-          sed -i '' 's/struct HomeView: View {/struct HomeView: View { @Environment(\\.horizontalSizeClass) private var horizontalSizeClass/g' WQPoster/Home/HomeView.swift
-          sed -i '' 's/struct PasscodeView: View {/struct PasscodeView: View { @Environment(\\.horizontalSizeClass) private var horizontalSizeClass/g' WQPoster/Passcode/PasscodeView.swift
+          [ -f "WQPoster/Export/TendiesImporter.swift" ] && sed -i '' 's/let k = zip(/let k = Swift.zip(/g' WQPoster/Export/TendiesImporter.swift
+          [ -f "WQPoster/Passcode/PassEditor.swift" ] && sed -i '' 's/hypot(150, 200)/hypot(150.0, 200.0)/g' WQPoster/Passcode/PassEditor.swift
+          [ -f "WQPoster/Apply/PosterRestoreEngine.swift" ] && sed -i '' 's/URPRL(/URL(/g' WQPoster/Apply/PosterRestoreEngine.swift
           brew install xcodegen ldid
           xcodegen generate
           xcodebuild -quiet -project WQPoster.xcodeproj -scheme WQPoster -configuration Release -sdk iphoneos -derivedDataPath build_data CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" SWIFT_TREAT_WARNINGS_AS_ERRORS=NO GCC_TREAT_WARNINGS_AS_ERRORS=NO
@@ -38,3 +36,4 @@ jobs:
         with:
           name: WQPoster-ipa
           path: WQPoster.ipa
+
